@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>base_de_donees_V1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="hacker-mode">
+
+    <div id="hub-menu" class="screen">
+        <h1 class="glitch">> SYSTEM_ROOT_ACCESS</h1>
+        <div class="hub-buttons">
+            <button class="hacker-btn" onclick="goTo('database')">[ BASE_DE_DONNÉES ]</button>
+            <button class="hacker-btn" onclick="goTo('settings')">[ PARAMÈTRES ]</button>
+        </div>
+    </div>
+
+    <div id="screen-database" class="screen" style="display: none;">
+        <div class="app-container">
+            <header class="db-header">
+                <button class="back-link hacker-green" onclick="goTo('hub')">← BACK_TO_ROOT</button>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="SEARCH_ID..." oninput="filterProfiles()">
+                </div>
+                <button id="add-profile-btn" onclick="openModal()">+</button>
+            </header>
+            <div id="profiles-list" class="profiles-grid"></div>
+        </div>
+    </div>
+
+    <div id="screen-settings" class="screen" style="display: none;">
+        <div class="app-container">
+            <button class="back-link hacker-green" onclick="goTo('hub')">← BACK_TO_ROOT</button>
+            <div class="hacker-content">
+                <h2 class="blink">> ENCRYPTED_SETTINGS</h2>
+                <p>> STATUS: SERVICE_PENDING...</p>
+                <p>> IP_LOG: 192.168.1.XX</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content hacker-border">
+            <h2 class="hacker-green">ADD_NEW_ENTRY</h2>
+            <div class="photo-upload" onclick="triggerFileInput()">
+                <div id="photo-preview" class="photo-square hacker-border"></div>
+                <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)" style="display:none;">
+                <p style="font-size: 10px;">SELECT_IMG_FILE</p>
+            </div>
+            <input type="text" id="p-nom" placeholder="NOM">
+            <input type="text" id="p-prenom" placeholder="PRÉNOM">
+            <input type="text" id="p-tel" placeholder="TÉLÉPHONE">
+            <input type="text" id="p-taille" placeholder="TAILLE_CM">
+            <input type="text" id="p-poids" placeholder="POIDS_KG">
+            <div class="modal-buttons">
+                <button class="cancel-btn hacker-btn-small" onclick="closeModal()">ABORT</button>
+                <button class="confirm-btn hacker-btn-small" onclick="saveProfile()">UPLOAD</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
